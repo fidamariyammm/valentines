@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Valentine Quiz 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #d63384;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .question {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 12px;
+      background: #ff69b4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff1493;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .heart {
+      position: fixed;
+      color: red;
+      font-size: 20px;
+      animation: float 4s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>💘 Answer This If You Love Me 💘</h1>
+
+<div class="card" id="quiz"></div>
+
+<script>
+  const questions = [
+    {
+      q: "When was our first meeting?",
+      options: ["20th Sept 2022", "21st Sept 2022", "11th Oct 2022"],
+      correct: 1
+    },
+    {
+      q: "When is our anniversary?",
+      options: ["20th Oct 2022", "21st Oct 2022", "22nd Oct 2022"],
+      correct: 1
+    },
+    {
+      q: "What was the most fav gift I gave you?",
+      options: ["Shoes", "Shirt", "Me 😌"],
+      correct: 2
+    },
+    {
+      q: "Who said I love you first?",
+      options: ["Fida 💕", "Shehii 💖"],
+      correct: 1
+    },
+    {
+      q: "Will you be my Valentine?",
+      options: ["Yes 💗", "No 🙄", "Absolutely YESSS ❤️‍🔥"],
+      correct: 0
+    }
+  ];
+
+  let index = 0;
+  let wrongCount = 0;
+
+  function loadQuestion() {
+    wrongCount = 0; // reset for each question
+    const q = questions[index];
+    let html = `<div class="question">${q.q}</div>`;
+    q.options.forEach((opt, i) => {
+      html += `<button onclick="checkAnswer(${i})">${opt}</button>`;
+    });
+    html += `<div id="msg" class="msg"></div>`;
+    document.getElementById("quiz").innerHTML = html;
+  }
+
+  function checkAnswer(i) {
+    const msg = document.getElementById("msg");
+
+    if (i === questions[index].correct) {
+      index++;
+      if (index < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz").innerHTML =
+          "<h2>💖 YAYYY! You passed 💖<br>Happy Valentine’s Day 😘💘</h2>";
+      }
+    } else {
+      wrongCount++;
+
+      if (wrongCount === 1) {
+        msg.innerHTML = "😤💢 WRONG ANSWER! Try again!";
+      } 
+      else if (wrongCount === 2) {
+        msg.innerHTML = "Really? 🙄";
+      } 
+      else if (wrongCount === 3) {
+        msg.innerHTML = "Now it’s starting to hurt 🥺💔";
+      } 
+      else {
+        msg.innerHTML = "😡💖 Okay now I’m cute-angry!! THINK AGAIN!";
+      }
+    }
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 300);
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
